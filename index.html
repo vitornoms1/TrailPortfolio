@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8db6e6" />
+  <meta name="description" content="Vitor Noms Kuhn, full-stack software engineer in Esteio, Brazil. React, TypeScript, Node.js, Java and C#." />
+  <title>Vitor Noms Kuhn | Software Engineer</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vitor Noms Kuhn | Software Engineer" />
+  <meta property="og:description" content="I build software that solves real problems." />
+  <meta property="og:image" content="__SITE__/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vitor Noms Kuhn | Software Engineer" />
+  <meta name="twitter:description" content="I build software that solves real problems." />
+  <meta name="twitter:image" content="__SITE__/og-image.jpg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/img/ceu.webp" as="image" />
+  <link rel="preload" href="/img/cordilheira.webp" as="image" />
+  <link rel="preload" href="/img/colina.webp" as="image" />
+<!-- 1. No <head>, antes de qualquer CSS: liga a tela de carregamento e guarda o CSS crítico (o primeiro quadro já sai certo). -->
+  <script>
+    // tela de carregamento só com JS e movimento liberado; se o JS não subir em 3,5 s, some
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var troca = false;
+      try { troca = !!sessionStorage.getItem('troca-idioma'); } catch (e) {}
+      if (troca) d.classList.add('trocando'); // troca de idioma: pula a tela de carregamento
+      else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('ld-on');
+      setTimeout(function () { if (!window.__ldBooted) { d.classList.remove('ld-on', 'trocando', 'js'); d.classList.add('ld-done'); } }, 3500);
+    })();
+  </script>
+  <style>
+    /* carregamento: CSS crítico inline para o primeiro quadro já sair certo */
+    /* sem a tela de carregamento, nada aparece antes de o CSS chegar (só a cor do céu) */
+    html.js.is-loading:not(.ld-on) { background: #8db6e6; }
+    html.js.is-loading:not(.ld-on) body { opacity: 0; }
+    .ld { display: none; }
+    .ld-on .ld { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #f8f7f2; }
+    /* réplica da marca da nav em em: o pouso (FLIP) cai pixel a pixel */
+    .ld__logo { display: inline-flex; align-items: center; gap: 0.364em; font: 500 clamp(30px, 7vw, 92px)/1.5 'Satoshi', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.04em; color: #10151e; transform-origin: 0 0; will-change: transform; }
+    .ld__mark { width: 1.227em; height: 1.091em; overflow: visible; opacity: 0; }
+    .ld__word { --reveal: -20%; -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--reveal) - 18%), transparent var(--reveal)); mask-image: linear-gradient(90deg, #000 calc(var(--reveal) - 18%), transparent var(--reveal)); }
+    .ld-on:not(.ld-done) .nav__brand { visibility: hidden; }
+  </style>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<!-- 2. Primeira coisa no <body>: a tela de carregamento com o símbolo que se traça e a wordmark. -->
+  <!-- carregamento: um ponto cruza os picos deixando a trilha, os picos se enchem, o ponto vira a alça e a seleção é arrastada; depois a marca pousa na nav -->
+  <div class="ld" data-ld aria-hidden="true">
+    <div class="ld__logo" data-ld-logo>
+      <svg class="ld__mark" data-ld-mark viewBox="0 0 32 28">
+        <defs>
+          <mask id="ld-corte"><rect width="32" height="28" fill="#fff"/><path d="M24 10.5 17.6 24.5" stroke="#000" stroke-width="1.4"/></mask>
+          <clipPath id="ld-grande"><path d="M3.6 21.6 12.6 1.2 20.39 18.86 19.2 21.6z"/></clipPath>
+          <clipPath id="ld-pequeno"><path d="M24 10.5 28.4 21.6H19.2z"/></clipPath>
+        </defs>
+        <!-- cada pico é um traço pela própria borda, recortado pela forma (o grande, até a linha do corte): só a metade de dentro aparece; ao engrossar, vira o pico sólido -->
+        <g mask="url(#ld-corte)"><path data-ld-traco d="M3.6 21.6 12.6 1.2 21.6 21.6" clip-path="url(#ld-grande)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></g>
+        <path data-ld-traco d="M19.2 21.6 24 10.5 28.4 21.6" clip-path="url(#ld-pequeno)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- guia do ponto: o meio da linha visível (0,6 para dentro da borda) -->
+        <path data-ld-guia d="M4.52 21 12.6 2.69 19.74 18.86 21.04 18.86 23.98 12.07 27.52 21" fill="none"/>
+        <rect data-ld-caixa x="3.5" y="7" width="25" height="17.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <rect data-ld-alca x="1.9" y="5.4" width="3.2" height="3.2" fill="currentColor"/>
+        <rect data-ld-alca x="26.9" y="5.4" width="3.2" height="3.2" fill="currentColor"/>
+        <rect data-ld-alca x="1.9" y="22.9" width="3.2" height="3.2" fill="currentColor"/>
+        <rect data-ld-alca x="26.9" y="22.9" width="3.2" height="3.2" fill="currentColor"/>
+      </svg>
+      <span class="ld__word" data-ld-word>Vitor Noms Kuhn</span>
+    </div>
+  </div>
+
+  <a class="skip" href="#sobre">Pular para o conteúdo</a>
+
+  <div class="world" aria-hidden="true">
+    <div class="world__layer world__sky"><img src="/img/ceu.webp" alt="" /></div>
+    <div class="world__layer world__ridges"><img src="/img/cordilheira.webp" alt="" /></div>
+    <div class="world__layer world__strip"><div class="strip" data-strip></div></div>
+    <div class="world__layer world__decor"></div>
+    <div class="world__layer world__shade"></div>
+    <div class="world__layer world__marks"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas class="pollen" aria-hidden="true"></canvas>
+
+  <header class="header" data-nav>
+    <a class="nav__brand" href="#topo" aria-label="Vitor Noms Kuhn, voltar ao topo"><svg class="mark" viewBox="0 0 32 28" fill="currentColor" aria-hidden="true"><defs><mask id="corte-nav"><rect width="32" height="28" fill="#fff"/><path d="M24 10.5 17.6 24.5" stroke="#000" stroke-width="1.4"/></mask></defs><rect x="3.5" y="7" width="25" height="17.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.9 5.4h3.2v3.2H1.9zM26.9 5.4h3.2v3.2h-3.2zM1.9 22.9h3.2v3.2H1.9zM26.9 22.9h3.2v3.2h-3.2z"/><path d="M12.6 1.2 21.6 21.6H3.6z" mask="url(#corte-nav)"/><path d="M24 10.5 28.4 21.6H19.2z"/></svg><span>Vitor Noms Kuhn</span></a>
+    <div class="nav">
+      <nav class="nav__links" aria-label="Seções">
+        <a href="#sobre">Sobre</a>
+        <a href="#como">Como trabalho</a>
+        <a href="#portfolios">Projetos</a>
+        <a href="#vagas">Experiência</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma / Language"><i aria-hidden="true"></i><button type="button" data-to="pt" lang="pt-BR">PT</button><button type="button" data-to="en" lang="en">EN</button></div>
+      <a class="btn btn--white btn--sm" href="/CV_VitorNoms_EN.pdf" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-3.8 4-5.5 7.5-5.5s6.5 1.7 7.5 5.5"/></svg><span>Baixar CV</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#como">Como trabalho</a>
+      <a href="#portfolios">Projetos</a>
+      <a href="#vagas">Experiência</a>
+      <a href="#contato">Contato</a>
+      <a href="/CV_VitorNoms_EN.pdf" download>Baixar CV</a>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <section class="hero" data-scene="hero">
+      <h1 class="hero__title">
+        <span class="ln"><span class="ln__in">Eu construo softwares</span></span>
+        <span class="ln ln--2"><span class="ln__in"><span class="sel" data-sel><span class="sel__box" data-sel-box aria-hidden="true"><i class="sel__h sel__h--tl"></i><i class="sel__h sel__h--tr"></i><i class="sel__h sel__h--bl"></i><i class="sel__h sel__h--br"></i><b class="sel__size" data-sel-size></b></span><span class="sel__txt">que resolvem</span><span class="sel__ink" data-sel-ink aria-hidden="true">que resolvem</span></span> <br class="so-celular" />problemas reais.</span></span>
+      </h1>
+      <div class="cursor" data-cursor aria-hidden="true">
+        <svg class="cursor__arrow" viewBox="0 0 26 26"><path d="M4.5 3l17 9-7.6 1.8-3.6 7.7z" fill="#0f1420" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span class="cursor__tag">Você · recrutando</span>
+      </div>
+      <div class="hero__foot">
+        <p class="hero__lead">Engenheiro de software full-stack em Esteio, RS.<br />React, TypeScript, Node.js, Java e C#.</p>
+        <div class="hero__ctas">
+          <button class="btn btn--blue" type="button" data-chamar aria-haspopup="dialog"><svg class="ico ico--spark" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8z"/></svg><span>Chamar</span></button>
+          <a class="btn btn--white" href="#portfolios"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Ver projetos</span></a>
+        </div>
+      </div>
+      <p class="hero__scroll">Desça a trilha <i></i></p>
+    </section>
+
+    <section class="sobre section" id="sobre" data-scene="sobre">
+      <div class="wrap sobre__grid">
+        <div class="sobre__foto">
+          <p class="frame-name" data-reveal>Vitor Noms Kuhn <em>· Esteio, RS</em></p>
+          <div class="frame" data-reveal data-tilt>
+            <img src="/vitor.webp" alt="Foto de Vitor Noms Kuhn" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div>
+          <header class="head">
+            <p class="eyebrow" data-reveal><i></i>Sobre mim</p>
+            <h2 data-lines>Prazer,<br>eu sou o Vitor.</h2>
+            <p class="head__sub" data-reveal>Estudo Engenharia de Software na Unilasalle e faço estágio em desenvolvimento na GE Vernova. Trabalho de ponta a ponta: APIs REST em Java, Spring Boot e Node.js, interfaces em React e bancos SQL bem modelados.</p>
+            <p class="head__sub" data-reveal>Gosto de resolver problemas escrevendo código que funciona, em equipe ou por conta própria, e uso IA no dia a dia para automatizar o que ainda é manual.</p>
+          </header>
+          <dl class="stats" data-reveal>
+            <div><dt><span data-count="6">6</span> anos</dt><dd>de estudo de inglês no CCAA</dd></div>
+            <div><dt><span data-count="7">7</span></dt><dd>projetos publicados no GitHub</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="como section" id="como" data-scene="como">
+      <div class="wrap como__grid">
+        <div class="como__side">
+          <header class="head">
+            <p class="eyebrow" data-reveal><i></i>Como eu trabalho</p>
+            <h2 data-lines>Do requisito<br>à entrega,<br>um passo por vez.</h2>
+          </header>
+        </div>
+        <div class="como__steps">
+        <article class="step" data-step="1">
+          <p class="frame-name" data-reveal>Passo 01 <em>· requisitos</em></p>
+          <div class="frame" data-reveal data-tilt>
+            <span class="step__n">01</span>
+            <h3>Entendo o problema</h3>
+            <p>Converso com quem usa, levanto requisitos e traduzo a necessidade do negócio em uma solução técnica.</p>
+          </div>
+        </article>
+        <article class="step" data-step="2">
+          <p class="frame-name" data-reveal>Passo 02 <em>· código</em></p>
+          <div class="frame" data-reveal data-tilt>
+            <span class="step__n">02</span>
+            <h3>Construo de ponta a ponta</h3>
+            <p>Interfaces em React ou MudBlazor, APIs REST em Node.js ou Spring Boot e bancos SQL bem modelados.</p>
+          </div>
+        </article>
+        <article class="step" data-step="3">
+          <p class="frame-name" data-reveal>Passo 03 <em>· sempre</em></p>
+          <div class="frame" data-reveal data-tilt>
+            <span class="step__n">03</span>
+            <h3>Entrego e melhoro</h3>
+            <p>Code review em time ágil, depuração até a causa raiz e IA para automatizar o que ainda é manual.</p>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolios section" id="portfolios" data-scene="portfolios">
+      <div class="wrap">
+        <header class="head">
+          <p class="eyebrow" data-reveal><i></i>Projetos</p>
+          <h2 data-lines>Projetos que<br>eu já construí.</h2>
+          <p class="head__sub" data-reveal>Sites feitos como freelancer e sistemas que construí por conta própria. O resto está no meu GitHub.</p>
+        </header>
+        <h3 class="pf-group" data-reveal><span>Freelances</span><em>5</em></h3>
+        <div class="pf-grid">
+        <article class="pf">
+          <p class="frame-name" data-reveal>Climatização <em>· demonstração</em></p>
+          <div class="frame pf__card" data-reveal data-tilt>
+            <a class="pf__link" href="https://climatizasite.vercel.app/" target="_blank" rel="noopener" data-follow="Ver online">
+            <span class="pf__photo"><img src="/projetos/auralis-clima.webp" alt="Página inicial do site Auralis Clima, com um ar-condicionado entre nuvens" loading="lazy" decoding="async" /></span>
+            <span class="pf__meta"><b>Auralis Clima</b><span>Next.js · TypeScript · Tailwind</span></span>
+            </a>
+            <button class="pf__more" type="button" aria-expanded="false" aria-controls="info-7">Detalhes</button>
+            <div class="pf__info" id="info-7">
+              <b>Auralis Clima</b>
+              <p>Demonstração de site para uma empresa de climatização, com serviços, aplicações atendidas, calculadora de BTUs, dúvidas frequentes e pedido de orçamento.</p>
+              <div class="pf__links">
+                <a href="https://climatizasite.vercel.app/" target="_blank" rel="noopener">Ver online</a>
+              </div>
+              <button class="pf__close" type="button">Voltar</button>
+            </div>
+          </div>
+        </article>
+        <article class="pf">
+          <p class="frame-name" data-reveal>Hamburgueria <em>· demonstração</em></p>
+          <div class="frame pf__card" data-reveal data-tilt>
+            <a class="pf__link" href="https://burgerpreview.vercel.app/" target="_blank" rel="noopener" data-follow="Ver online">
+            <span class="pf__photo"><img src="/projetos/caixa-quente.webp" alt="Página inicial do site Caixa Quente Smash, com um hambúrguer na caixa" loading="lazy" decoding="async" /></span>
+            <span class="pf__meta"><b>Caixa Quente Smash</b><span>React · GSAP · Tailwind</span></span>
+            </a>
+            <button class="pf__more" type="button" aria-expanded="false" aria-controls="info-8">Detalhes</button>
+            <div class="pf__info" id="info-8">
+              <b>Caixa Quente Smash</b>
+              <p>Demonstração de site para uma hamburgueria de smash, com abertura animada, cardápio, entrega, lojas e botão de pedido.</p>
+              <div class="pf__links">
+                <a href="https://burgerpreview.vercel.app/" target="_blank" rel="noopener">Ver online</a>
+              </div>
+              <button class="pf__close" type="button">Voltar</button>
+            </div>
+          </div>
+        </article>
+        <article class="pf">
+          <p class="frame-name" data-reveal>Catálogo</p>
+          <div class="frame pf__card" data-reveal data-tilt>
+            <a class="pf__link" href="https://catalogofloricultura.vercel.app/" target="_blank" rel="noopener" data-follow="Ver online">
+            <span class="pf__photo"><img src="/projetos/floricultura.webp" alt="Catálogo online de uma floricultura" loading="lazy" decoding="async" /></span>
+            <span class="pf__meta"><b>Kalanchoê Floricultura</b><span>React · Tailwind</span></span>
+            </a>
+            <button class="pf__more" type="button" aria-expanded="false" aria-controls="info-2">Detalhes</button>
+            <div class="pf__info" id="info-2">
+              <b>Kalanchoê Floricultura</b>
+              <p>Um catálogo online para uma floricultura de Esteio, RS: escolha buquês, arranjos e cestas e envie o pedido pelo WhatsApp.</p>
+              <div class="pf__links">
+                <a href="https://catalogofloricultura.vercel.app/" target="_blank" rel="noopener">Ver online</a>
+              </div>
+              <button class="pf__close" type="button">Voltar</button>
+            </div>
+          </div>
+        </article>
+        <article class="pf">
+          <p class="frame-name" data-reveal>Landing page <a href="https://github.com/vitornoms1/GustavoBarber" target="_blank" rel="noopener" aria-label="Código de Barbearia do Gustavo no GitHub">· código ↗</a></p>
+          <div class="frame pf__card" data-reveal data-tilt>
+            <a class="pf__link" href="https://www.barbeariadogustavo.com.br/" target="_blank" rel="noopener" data-follow="Ver online">
+            <span class="pf__photo"><img src="/projetos/barbearia.webp" alt="Landing page de uma barbearia" loading="lazy" decoding="async" /></span>
+            <span class="pf__meta"><b>Barbearia do Gustavo</b><span>React · Framer Motion</span></span>
+            </a>
+            <button class="pf__more" type="button" aria-expanded="false" aria-controls="info-6">Detalhes</button>
+            <div class="pf__info" id="info-6">
+              <b>Barbearia do Gustavo</b>
+              <p>Uma landing page premium para uma barbearia, com cardápio de serviços dinâmico e carrossel de imagens interativo.</p>
+              <div class="pf__links">
+                <a href="https://www.barbeariadogustavo.com.br/" target="_blank" rel="noopener">Ver online</a>
+                <a href="https://github.com/vitornoms1/GustavoBarber" target="_blank" rel="noopener">Ver código</a>
+              </div>
+              <button class="pf__close" type="button">Voltar</button>
+            </div>
+          </div>
+        </article>
+        <article class="pf">
+          <p class="frame-name" data-reveal>Site <a href="https://github.com/vitornoms1/alecrim" target="_blank" rel="noopener" aria-label="Código de Alecrim Casa de Festas no GitHub">· código ↗</a></p>
+          <div class="frame pf__card" data-reveal data-tilt>
+            <a class="pf__link" href="https://www.alecrimfestas.com.br/" target="_blank" rel="noopener" data-follow="Ver online">
+            <span class="pf__photo"><img src="/projetos/alecrim.webp" alt="Site de um espaço de eventos" loading="lazy" decoding="async" /></span>
+            <span class="pf__meta"><b>Alecrim Casa de Festas</b><span>React · Tailwind</span></span>
+            </a>
+            <button class="pf__more" type="button" aria-expanded="false" aria-controls="info-5">Detalhes</button>
+            <div class="pf__info" id="info-5">
+              <b>Alecrim Casa de Festas</b>
+              <p>Uma SPA responsiva para um espaço de eventos, com modais interativos e formulário de contato via WhatsApp sem backend.</p>
+              <div class="pf__links">
+                <a href="https://www.alecrimfestas.com.br/" target="_blank" rel="noopener">Ver online</a>
+                <a href="https://github.com/vitornoms1/alecrim" target="_blank" rel="noopener">Ver código</a>
+              </div>
+              <button class="pf__close" type="button">Voltar</button>
+            </div>
+          </div>
+        </article>
+        </div>
+        <h3 class="pf-group" data-reveal><span>Projetos pessoais</span><em>3</em></h3>
+        <div class="pf-grid">
+        <article class="pf">
+          <p class="frame-name" data-reveal>Full stack <a href="https://github.com/vitornoms1/PartyManager" target="_blank" rel="noopener" aria-label="Código de Party Manager no GitHub">· código ↗</a></p>
+          <div class="frame pf__card" data-reveal data-tilt>
+            <a class="pf__link" href="https://github.com/vitornoms1/PartyManager" target="_blank" rel="noopener" data-follow="Ver código">
+            <span class="pf__photo"><img src="/projetos/party-manager.webp" alt="Sistema de gestão para salão de festas" loading="lazy" decoding="async" /></span>
+            <span class="pf__meta"><b>Party Manager</b><span>React · Node.js · PostgreSQL</span></span>
+            </a>
+            <button class="pf__more" type="button" aria-expanded="false" aria-controls="info-1">Detalhes</button>
+            <div class="pf__info" id="info-1">
+              <b>Party Manager</b>
+              <p>Um sistema de gestão para salão de festas: eventos, pagamentos, planos, gastos e lucro em um só painel, com agenda visual e login.</p>
+              <div class="pf__links">
+                
+                <a href="https://github.com/vitornoms1/PartyManager" target="_blank" rel="noopener">Ver código</a>
+              </div>
+              <button class="pf__close" type="button">Voltar</button>
+            </div>
+          </div>
+        </article>
+        <article class="pf">
+          <p class="frame-name" data-reveal>SaaS <a href="https://github.com/vitornoms1/FinanceManager" target="_blank" rel="noopener" aria-label="Código de Finance Manager no GitHub">· código ↗</a></p>
+          <div class="frame pf__card" data-reveal data-tilt>
+            <a class="pf__link" href="https://github.com/vitornoms1/FinanceManager" target="_blank" rel="noopener" data-follow="Ver código">
+            <span class="pf__photo"><img src="/projetos/finance-manager.webp" alt="Painel de finanças pessoais" loading="lazy" decoding="async" /></span>
+            <span class="pf__meta"><b>Finance Manager</b><span>React · Node.js · MySQL</span></span>
+            </a>
+            <button class="pf__more" type="button" aria-expanded="false" aria-controls="info-4">Detalhes</button>
+            <div class="pf__info" id="info-4">
+              <b>Finance Manager</b>
+              <p>Um SaaS completo para finanças pessoais com autenticação, MySQL e lógica de pagamentos recorrentes.</p>
+              <div class="pf__links">
+                
+                <a href="https://github.com/vitornoms1/FinanceManager" target="_blank" rel="noopener">Ver código</a>
+              </div>
+              <button class="pf__close" type="button">Voltar</button>
+            </div>
+          </div>
+        </article>
+        <article class="pf">
+          <p class="frame-name" data-reveal>Back-end <a href="https://github.com/vitornoms1/mini-erp-java" target="_blank" rel="noopener" aria-label="Código de Inventory ERP no GitHub">· código ↗</a></p>
+          <div class="frame pf__card" data-reveal data-tilt>
+            <a class="pf__link" href="https://github.com/vitornoms1/mini-erp-java" target="_blank" rel="noopener" data-follow="Ver código">
+            <span class="pf__photo"><img src="/projetos/mini-erp.webp" alt="API de gestão de estoque" loading="lazy" decoding="async" /></span>
+            <span class="pf__meta"><b>Inventory ERP</b><span>Java · Spring Boot</span></span>
+            </a>
+            <button class="pf__more" type="button" aria-expanded="false" aria-controls="info-3">Detalhes</button>
+            <div class="pf__info" id="info-3">
+              <b>Inventory ERP</b>
+              <p>Um backend robusto em Java para gestão de estoque, com testes unitários automatizados e logs de auditoria.</p>
+              <div class="pf__links">
+                
+                <a href="https://github.com/vitornoms1/mini-erp-java" target="_blank" rel="noopener">Ver código</a>
+              </div>
+              <button class="pf__close" type="button">Voltar</button>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+      <div class="ticker" aria-hidden="true"><div class="ticker__track"><span>React</span><span>JavaScript</span><span>TypeScript</span><span>Node.js</span><span>Java</span><span>Spring Boot</span><span>C#</span><span>SQL Server</span><span>PostgreSQL</span><span>MySQL</span><span>SQLite</span><span>Prisma</span><span>Tailwind CSS</span><span>Git</span><span>GitHub</span><span>GitLab</span><span>Figma</span><span>Claude Code</span><span>React</span><span>JavaScript</span><span>TypeScript</span><span>Node.js</span><span>Java</span><span>Spring Boot</span><span>C#</span><span>SQL Server</span><span>PostgreSQL</span><span>MySQL</span><span>SQLite</span><span>Prisma</span><span>Tailwind CSS</span><span>Git</span><span>GitHub</span><span>GitLab</span><span>Figma</span><span>Claude Code</span></div></div>
+    </section>
+
+    <section class="vagas section" id="vagas" data-scene="vagas">
+      <div class="wrap vagas__grid">
+        <div>
+          <header class="head">
+            <p class="eyebrow" data-reveal><i></i>Experiência</p>
+            <h2 data-lines>Na prática,<br>não só no papel.</h2>
+            <p class="head__sub" data-reveal>Na GE Vernova, crio aplicações web internas em C# e MudBlazor, em um time Scrum que trabalha com engenheiros de vários países.</p>
+          </header>
+          <dl class="stats" data-reveal>
+            <div><dt>+<span data-count="50">50</span>%</dt><dd>de redução média no tempo de tarefas</dd></div>
+            <div><dt><span data-count="5">5</span> min</dt><dd>para a apresentação semanal que levava 2 h</dd></div>
+            <div><dt>1º</dt><dd>lugar no Hackathon Tech+Saúde 2024</dd></div>
+          </dl>
+        </div>
+        <div class="jobs">
+          <p class="frame-name" data-reveal><i class="live"></i>Trajetória <em>· em andamento</em></p>
+          <div class="frame jobs__card" data-reveal>
+            <ul>
+            <li class="job">
+              <span class="job__logo" style="--c:#0f766e">G</span>
+              <span class="job__txt"><b>Estagiário de Desenvolvimento de Software</b><span>GE Vernova · Canoas</span></span>
+              <span class="job__pay">2025 a hoje</span>
+            </li>
+            <li class="job">
+              <span class="job__logo" style="--c:#2f5bea">U</span>
+              <span class="job__txt"><b>Bacharelado em Engenharia de Software</b><span>Unilasalle · Canoas</span></span>
+              <span class="job__pay">2025 a hoje</span>
+            </li>
+            <li class="job">
+              <span class="job__logo" style="--c:#f4771d">1</span>
+              <span class="job__txt"><b>1º lugar no Hackathon Tech+Saúde</b><span>SENAC RS e Unimed</span></span>
+              <span class="job__pay">nov 2024</span>
+            </li>
+            <li class="job">
+              <span class="job__logo" style="--c:#1f9d55">S</span>
+              <span class="job__txt"><b>Técnico em Informática para Internet</b><span>SENAC · São Leopoldo</span></span>
+              <span class="job__pay">2022 a 2024</span>
+            </li>
+            <li class="job">
+              <span class="job__logo" style="--c:#0f1b33">C</span>
+              <span class="job__txt"><b>Curso de inglês (fluente)</b><span>CCAA · Esteio</span></span>
+              <span class="job__pay">2018 a 2024</span>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="depo section" id="depoimentos" data-scene="depoimentos">
+      <div class="wrap">
+        <header class="head head--center">
+          <p class="eyebrow" data-reveal><i></i>Stack</p>
+          <h2 data-lines>As ferramentas<br>que eu uso.</h2>
+        </header>
+        <div class="depo__grid">
+        <figure class="quote frame" style="--cc:#2f5bea" data-reveal>
+          <blockquote data-words>React, Redux, JavaScript, TypeScript, Vite, Tailwind CSS, MudBlazor, HTML e CSS.</blockquote>
+          <figcaption><b>Front-end</b><span>Interfaces claras e responsivas</span></figcaption>
+          <span class="mp" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 7.5-7 2-3 7z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i>Front</i></span>
+        </figure>
+        <figure class="quote frame" style="--cc:#1f9d55" data-reveal>
+          <blockquote data-words>Node.js, Express, Java, Spring Boot, C#, Python, SQL Server, PostgreSQL, MySQL, SQLite e Prisma.</blockquote>
+          <figcaption><b>Back-end e dados</b><span>APIs REST, JWT, Zod e rate limiting</span></figcaption>
+          <span class="mp" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 7.5-7 2-3 7z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i>Back</i></span>
+        </figure>
+        <figure class="quote frame" style="--cc:#f4771d" data-reveal>
+          <blockquote data-words>Claude Code no dia a dia, agentes de IA, engenharia de prompt e automação de processos.</blockquote>
+          <figcaption><b>IA e práticas</b><span>Git, GitHub, GitLab, Figma, Scrum, code review e inglês fluente</span></figcaption>
+          <span class="mp" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 7.5-7 2-3 7z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i>IA</i></span>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="preco section" id="preco" data-scene="preco">
+      <div class="wrap">
+        <header class="head head--center">
+          <p class="eyebrow" data-reveal><i></i>Como posso ajudar</p>
+          <h2 data-lines>Para o seu time.<br>Ou para o seu negócio.</h2>
+          <p class="head__sub" data-reveal>Escolha o caminho e me chame.</p>
+        </header>
+        <div class="plans">
+        <div class="plan plan--base">
+          <p class="frame-name" data-reveal>Freela</p>
+          <div class="frame plan__card" data-reveal data-tilt>
+            <h3>Para o seu negócio</h3>
+            <p class="plan__price"><b>Um site</b> <span>ou um sistema</span></p>
+            <ul><li><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Landing pages e catálogos com pedido pelo WhatsApp</span></li><li><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sistemas de gestão com painel e login</span></li><li><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Automação de tarefas manuais</span></li></ul>
+            <button class="btn btn--white btn--block" type="button" data-chamar aria-haspopup="dialog"><span>Chamar</span></button>
+          </div>
+        </div>
+        <div class="plan plan--cume">
+          <p class="frame-name" data-reveal>Vaga</p>
+          <div class="frame plan__card" data-reveal data-tilt>
+            <h3>Para o seu time</h3>
+            <p class="plan__price"><b>Full-stack</b> <span>engenharia de software</span></p>
+            <ul><li><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>React, TypeScript, Node.js, Java e C#</span></li><li><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Experiência com Scrum e code review</span></li><li><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Inglês fluente para times globais</span></li><li><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>IA aplicada ao dia a dia</span></li></ul>
+            <button class="btn btn--blue btn--block" type="button" data-chamar aria-haspopup="dialog"><span>Chamar</span></button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contato section" id="contato" data-scene="contato">
+      <div class="wrap contato__grid">
+        <div>
+          <header class="head">
+            <p class="eyebrow" data-reveal><i></i>Contato</p>
+            <h2 data-lines>Vamos<br>conversar.</h2>
+            <p class="head__sub" data-reveal>Tem um projeto em mente, ou só quer dar um oi? Me manda uma mensagem.</p>
+          </header>
+          <ul class="canais" data-reveal>
+            <li><a href="https://wa.me/5551983494411" target="_blank" rel="noopener"><b>WhatsApp</b><span>(51) 98349-4411</span></a></li>
+            <li><a href="https://www.linkedin.com/in/vitornoms-dev/" target="_blank" rel="noopener"><b>LinkedIn</b><span>vitornoms-dev</span></a></li>
+            <li><a href="https://github.com/vitornoms1" target="_blank" rel="noopener"><b>GitHub</b><span>vitornoms1</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="frame-name" data-reveal>Nova mensagem</p>
+          <form class="frame form" data-reveal data-form>
+            <div class="form__duo">
+              <label class="campo"><span>Nome *</span><input type="text" name="user_name" autocomplete="name" placeholder="Seu nome" required /></label>
+              <label class="campo"><span>E-mail *</span><input type="email" name="user_email" autocomplete="email" placeholder="Seu e-mail" required /></label>
+            </div>
+            <fieldset>
+              <legend>Sobre o que é?</legend>
+              <div class="chips">
+                  <label class="chip"><input type="checkbox" name="topics" /><span>Oportunidade de vaga</span></label>
+                  <label class="chip"><input type="checkbox" name="topics" /><span>Projeto freelance</span></label>
+                  <label class="chip"><input type="checkbox" name="topics" /><span>Colaboração</span></label>
+              </div>
+            </fieldset>
+            <label class="campo"><span>Mensagem *</span><textarea name="message" rows="4" maxlength="1000" placeholder="Sua mensagem" required></textarea></label>
+            <button class="btn btn--blue btn--block" type="submit"><span data-form-label>Enviar mensagem</span></button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="final section" id="final" data-scene="final">
+      <div class="wrap">
+        <header class="head head--center">
+          <h2 class="final__title" data-lines>Vamos construir<br>o próximo<br>projeto juntos?</h2>
+          <p class="head__sub" data-reveal>Vaga, freela ou só um oi: é só chamar.</p>
+        </header>
+        <div class="final__ctas" data-reveal>
+          <button class="btn btn--blue" type="button" data-chamar aria-haspopup="dialog"><svg class="ico ico--spark" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8z"/></svg><span>Chamar</span></button>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" data-scene="foot">
+    <img class="foot__grass foot__grass--l" src="/img/d-capim.webp" alt="" loading="lazy" />
+    <img class="foot__grass foot__grass--r" src="/img/d-capim.webp" alt="" loading="lazy" />
+    <div class="island" data-reveal>
+      <div class="island__top">
+        <div>
+          <img class="island__photo" src="/vitor.webp" alt="Foto de Vitor Noms Kuhn" width="64" height="64" loading="lazy" />
+          <p class="island__lead">Código que funciona, feito para quem vai usar.</p>
+          <button class="btn btn--blue btn--sm" type="button" data-chamar aria-haspopup="dialog"><svg class="ico ico--spark" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8z"/></svg><span>Chamar</span></button>
+        </div>
+        <div class="island__cols">
+          <div><b>Site</b><a href="#sobre">Sobre</a><a href="#como">Como trabalho</a><a href="#portfolios">Projetos</a><a href="#vagas">Experiência</a><a href="#contato">Contato</a></div>
+          <div><b>Redes</b><a href="https://github.com/vitornoms1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/vitornoms-dev/" target="_blank" rel="noopener">LinkedIn</a></div>
+          <div><b>Contato</b><a href="https://wa.me/5551983494411" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:vitornoms@gmail.com">E-mail</a><a href="/CV_VitorNoms_EN.pdf" download>Baixar CV</a></div>
+        </div>
+      </div>
+      <div class="island__base">
+        <span>© 2026 Vitor Noms Kuhn · Esteio, RS</span>
+        <a href="#topo">Voltar ao topo <i>↑</i></a>
+      </div>
+    </div>
+    <img class="foot__grass foot__grass--b" src="/img/d-faixa.webp" alt="" loading="lazy" />
+  </footer>
+
+  <dialog class="chamar" aria-labelledby="chamar-titulo" data-lenis-prevent>
+    <div class="chamar__box">
+      <button class="chamar__x" type="button" aria-label="Fechar">×</button>
+      <h2 id="chamar-titulo">Como prefere falar?</h2>
+      <a class="chamar__item" href="https://wa.me/5551983494411" target="_blank" rel="noopener" style="--c:#1f9d55"><i>W</i><span><b>WhatsApp</b><em>(51) 98349-4411</em></span></a>
+      <a class="chamar__item" href="https://www.linkedin.com/in/vitornoms-dev/" target="_blank" rel="noopener" style="--c:#2f5bea"><i>in</i><span><b>LinkedIn</b><em>vitornoms-dev</em></span></a>
+      <a class="chamar__item" href="mailto:vitornoms@gmail.com" style="--c:#f4771d"><i>@</i><span><b>E-mail</b><em>vitornoms@gmail.com</em></span></a>
+      <button class="chamar__copiar" type="button">Copiar e-mail</button>
+    </div>
+  </dialog>
+
+  <div class="follow" aria-hidden="true">Ver projeto</div>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

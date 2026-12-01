@@ -1,0 +1,17 @@
+.depo__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 78px; align-items: start; }
+.depo .wrap { width: min(1320px, 100% - clamp(40px, 8vw, 136px)); }
+.quote { padding: 28px; transition: border-color 0.5s var(--ease-out), box-shadow 0.6s var(--ease-out); }
+.quote:nth-child(2) { margin-top: 70px; }
+.quote:nth-child(3) { margin-top: 24px; }
+.quote.is-touched { border-color: var(--cc); box-shadow: 0 0 0 1px var(--cc), 0 30px 60px -30px rgba(8, 20, 8, 0.55); }
+.quote blockquote { font-size: 1.125rem; line-height: 1.55; letter-spacing: -0.01em; }
+.quote blockquote .w { display: inline-block; }
+.quote figcaption { display: grid; margin-top: 26px; font-size: 0.8125rem; color: var(--gray-2); }
+.quote figcaption b { color: var(--ink); font-size: 0.9375rem; }
+.mp { position: absolute; z-index: 3; right: 40px; bottom: -4px; width: 18px; height: 18px; color: var(--cc); pointer-events: none; }
+.mp svg { width: 20px; height: 20px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25)); }
+.mp i { position: absolute; left: 16px; top: 14px; padding: 4px 9px; border-radius: 3px 8px 8px 8px; background: var(--cc); color: #fff; font: 500 12px/1.2 var(--font); font-style: normal; white-space: nowrap; }
+@media (max-width: 900px) {
+  .depo__grid { grid-template-columns: minmax(0, 1fr); margin-top: 48px; gap: 34px; }
+  .quote:nth-child(n) { margin-top: 0; }
+}

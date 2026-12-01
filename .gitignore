@@ -1,0 +1,45 @@
+# dependências e build
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+
+# variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Claude
+.claude/
+CLAUDE.local.md
+
+# deploy
+.vercel/
+.netlify/
+.wrangler/
+
+# editores e sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# logs e temporários
+*.log
+npm-debug.log*
+*.tmp
+*.zip
+
+# cópia local da demo original (não faz parte do site)
+_demo-original/
+
+# FONTE SATOSHI: a licença (public/fonts/Satoshi-LICENSE-FFL.txt, item 02) não permite publicar
+# os arquivos em repositório aberto a outras pessoas. Em repositório PRIVADO, deixe como está.
+# Se for PÚBLICO, tire o "#" da linha abaixo (o site publicado pelo GitHub ficará sem a fonte).
+# public/fonts/*.woff2

@@ -1,0 +1,22 @@
+@font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-300.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+:root {
+  --sky: #8db6e6;
+  --blue: #2f5bea;
+  --blue-ink: #1240c8;
+  --blue-fill: rgba(47, 91, 234, 0.38);
+  --paper: #f8f7f2;
+  --ink: #10151e;
+  --gray-1: #4a5261;
+  --gray-2: #7a8291;
+  --font: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --track-hero: -0.045em;
+  --track-title: -0.035em;
+  --t-micro: 0.8125rem;
+  --gutter: clamp(20px, 3.5vw, 56px);
+  --radius: 16px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}

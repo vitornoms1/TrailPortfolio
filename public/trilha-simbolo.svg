@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 28" fill="#10151e">
+  <!-- símbolo da Trilha: dois picos dentro de uma caixa de seleção de editor; o corte separa os picos -->
+  <defs><mask id="corte"><rect width="32" height="28" fill="#fff"/><path d="M24 10.5 17.6 24.5" stroke="#000" stroke-width="1.4"/></mask></defs>
+  <rect x="3.5" y="7" width="25" height="17.5" fill="none" stroke="#10151e" stroke-width="1.4"/>
+  <path d="M1.9 5.4h3.2v3.2H1.9zM26.9 5.4h3.2v3.2h-3.2zM1.9 22.9h3.2v3.2H1.9zM26.9 22.9h3.2v3.2h-3.2z"/>
+  <path d="M12.6 1.2 21.6 21.6H3.6z" mask="url(#corte)"/>
+  <path d="M24 10.5 28.4 21.6H19.2z"/>
+</svg>
