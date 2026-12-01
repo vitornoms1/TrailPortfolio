@@ -28,6 +28,8 @@
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
+      // celular e tablet: versão leve (sem desfoques, grão, pólen e animações de fundo)
+      if (matchMedia('(pointer: coarse), (max-width: 760px)').matches) d.classList.add('lite');
       var troca = false;
       try { troca = !!sessionStorage.getItem('troca-idioma'); } catch (e) {}
       if (troca) d.classList.add('trocando'); // troca de idioma: pula a tela de carregamento

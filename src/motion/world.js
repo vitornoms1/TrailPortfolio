@@ -100,6 +100,18 @@ export function createWorld({ reduced = false } = {}) {
   });
 
   // ---------- geometria ----------
+  const lite = document.documentElement.classList.contains('lite');
+  // no celular a barra de endereço muda a altura da janela durante a rolagem: a câmera usa a altura
+  // menor (estável) e só o fim da faixa considera a maior, para não abrir fresta no rodapé
+  const probe = (unit) => {
+    const el = document.createElement('div');
+    el.style.cssText = `position:fixed;top:0;left:0;width:0;height:100${unit};visibility:hidden;pointer-events:none`;
+    document.body.appendChild(el);
+    return el;
+  };
+  const small = lite ? probe('svh') : null;
+  const large = lite ? probe('lvh') : null;
+  let vhMax = 0, lastL = -100;
   let vw = 0, vh = 0, k = 1, stripW = 0, baseTop = 0, mobile = false;
   let anchors = [];
   let lastS = -1, lastKey = '';
@@ -108,7 +120,8 @@ export function createWorld({ reduced = false } = {}) {
 
   function measure() {
     vw = document.documentElement.clientWidth;
-    vh = window.innerHeight;
+    vh = small?.offsetHeight || window.innerHeight;
+    vhMax = Math.max(vh, large?.offsetHeight || 0);
     mobile = vw < 760;
     stripW = mobile ? Math.max(vw, vh * 1.25) : Math.max(vw * 1.02, vh * 1.05);
     k = stripW / SRC_W;
@@ -134,9 +147,9 @@ export function createWorld({ reduced = false } = {}) {
 
     // âncoras: centro da seção ↔ foco no mundo
     const toY = (focus) => focus - (vh / 2 - baseTop) / k;
-    const maxS = Math.max(document.documentElement.scrollHeight - vh, 1);
+    const maxS = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
     // no fim, a faixa passa 3 px do pé da tela: a última linha da imagem sai meio transparente na reamostragem
-    const yEnd = STRIP_H - (vh + 3 - baseTop) / k;
+    const yEnd = STRIP_H - (vhMax + 3 - baseTop) / k;
     const list = [{ s: 0, y: 0 }];
     document.querySelectorAll('[data-scene]').forEach((sec) => {
       const f = FOCO[sec.dataset.scene];
@@ -158,6 +171,7 @@ export function createWorld({ reduced = false } = {}) {
     }
     tangents(anchors);
     lastKey = '';
+    lastL = -100;
   }
 
   // Fritsch–Carlson: curva monotônica e suave entre as âncoras (sem quina de velocidade)
@@ -202,6 +216,13 @@ export function createWorld({ reduced = false } = {}) {
     let lo = 0, hi = LUT.length - 1;
     while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (LUT[mid].y <= y) lo = mid; else hi = mid - 1; }
     return LUT[lo].l;
+  }
+
+  function pointAt(l) {
+    const t = Math.min(600, Math.max(0, (l / total) * 600));
+    const i = Math.min(599, Math.floor(t)), f = t - i;
+    const a = LUT[i], b = LUT[i + 1];
+    return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
   }
 
   // ---------- carregamento ----------
@@ -266,9 +287,12 @@ export function createWorld({ reduced = false } = {}) {
     // trilha: desenhada até a altura de 62% da tela
     const head = Y + (vh * 0.62 - baseTop) / k;
     const L = Math.min(lengthAtY(head), total);
-    path.setAttribute('stroke-dashoffset', (total - L).toFixed(1));
+    if (!lite || Math.abs(L - lastL) > 6 || L === 0 || L === total) {
+      path.setAttribute('stroke-dashoffset', (total - L).toFixed(1));
+      lastL = L;
+    }
     const toScreen = (px, py) => [sx + px * k, sy + py * k];
-    const hp = L > 0 ? path.getPointAtLength(L) : null;
+    const hp = L > 0 ? (lite ? pointAt(L) : path.getPointAtLength(L)) : null;
     if (hp) {
       const [hx, hy] = toScreen(hp.x, hp.y);
       pen.style.transform = `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0)`;
@@ -278,6 +302,9 @@ export function createWorld({ reduced = false } = {}) {
       const on = L >= nd.l;
       if (on !== nd.on) { nd.on = on; nd.el.classList.toggle('is-on', on); }
       const [nx, ny] = toScreen(nd.x, nd.y);
+      const seen = ny > -80 && ny < vhMax + 80;
+      if (seen !== nd.seen) { nd.seen = seen; nd.el.style.visibility = seen ? '' : 'hidden'; }
+      if (!seen) continue;
       nd.el.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
     }
     for (const p of pins) {
@@ -288,6 +315,9 @@ export function createWorld({ reduced = false } = {}) {
         document.querySelector(`.step[data-step="${p.el.dataset.step}"]`)?.classList.toggle('is-lit', on);
       }
       const [px, py] = toScreen(p.x, p.y);
+      const seen = py > -80 && py < vhMax + 80;
+      if (seen !== p.seen) { p.seen = seen; p.el.style.visibility = seen ? '' : 'hidden'; }
+      if (!seen) continue;
       p.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
     }
 
@@ -325,7 +355,12 @@ export function createWorld({ reduced = false } = {}) {
   render(true);
   window.addEventListener('pointermove', onPointer, { passive: true });
   let rz;
-  window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { measure(); render(true); }); });
+  window.addEventListener('resize', () => {
+    // só a barra do navegador mexeu (mesma largura, altura estável igual): nada a recalcular
+    if (lite && document.documentElement.clientWidth === vw && (small.offsetHeight || window.innerHeight) === vh) return;
+    cancelAnimationFrame(rz);
+    rz = requestAnimationFrame(() => { measure(); render(true); });
+  });
   new ResizeObserver(() => { measure(); render(true); }).observe(document.querySelector('main'));
 
   return { tick, measure, render, loadAll, intro, firstImages: [skyImg, ridgeImg, segs[0].el, segs[1].el, ...decor.filter((o) => o.at === 0).map((o) => o.el)], debug: () => ({ anchors, k, baseTop, stripW }) };

@@ -12,6 +12,7 @@ import './sections/preco.css';
 import './sections/final.css';
 import './sections/fx.css';
 import './sections/ui.css';
+import './sections/lite.css';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -28,6 +29,8 @@ import { i18n } from './i18n.js';
 import { ui } from './motion/ui.js';
 
 gsap.registerPlugin(ScrollTrigger);
+// a barra de endereço do celular aparece e some durante a rolagem: não recalcular tudo por causa disso
+ScrollTrigger.config({ ignoreMobileResize: true });
 history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
@@ -54,7 +57,8 @@ async function start() {
   const sel = selecao({ reduced });
 
   let lenis = null;
-  if (!reduced) {
+  const lite = document.documentElement.classList.contains('lite');
+  if (!reduced && !lite) {
     lenis = smoothScroll();
     lenis.stop();
     ld.done.then(() => lenis.start());

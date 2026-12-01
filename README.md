@@ -28,3 +28,6 @@ npm run build    # gera dist/
 - Nomes internos de classes e seções (`depo`, `preco`, `vagas`...)
 
 Fonte Satoshi: licença em `public/fonts/Satoshi-LICENSE-FFL.txt`.
+
+## Celular e tablet
+Rodam a versão leve (classe `lite` no `<html>`): sem vidro desfocado, grão, pólen, animações de fundo e Lenis. As regras estão em `src/sections/lite.css`.

@@ -12,12 +12,14 @@ export function extras({ reduced = false } = {}) {
   demoLinks(reduced);
   if (reduced) return;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const lite = document.documentElement.classList.contains('lite');
   counters();
   entrances();
   ticker();
   if (fine) { tilt(); magnetic(); follow(); }
   sparks();
   replaySelection();
+  if (lite) return pauseOffscreen(); // pássaros, borboletas, brilhos e pólen ficam só no computador
   scenery();
   pollen();
 }
@@ -103,6 +105,7 @@ function entrances() {
   });
   // depoimentos: palavra por palavra
   $$('[data-words]').forEach((q, i) => {
+    if (document.documentElement.classList.contains('lite')) return; // no celular o cartão entra inteiro
     const text = q.textContent;
     q.innerHTML = text.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
     const words = $$('.w', q);
@@ -293,5 +296,15 @@ function pollen() {
       else ctx.arc(p.x, p.y, p.r, 0, 6.28);
       ctx.fill();
     }
+  });
+}
+
+// no celular, cursores que flutuam em loop param quando saem da tela
+function pauseOffscreen() {
+  const groups = [['.hero', '.cursor__arrow, .cursor__tag'], ['.depo__grid', '.mp']];
+  groups.forEach(([area, loops]) => {
+    new IntersectionObserver(([entry]) => {
+      gsap.getTweensOf($$(loops)).filter((tw) => tw.repeat() === -1).forEach((tw) => tw.paused(!entry.isIntersecting));
+    }).observe(document.querySelector(area));
   });
 }

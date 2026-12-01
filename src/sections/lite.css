@@ -1,0 +1,23 @@
+/* Versão leve (celular e tablet). O que pesa na placa de vídeo do telefone é redesenhado a cada quadro
+   enquanto o cenário anda por baixo: vidro desfocado, mistura do grão, filtros e dezenas de animações em loop. */
+.lite *, .lite *::before, .lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.lite .frame { background: rgba(250, 249, 245, 0.94); box-shadow: 0 14px 28px -18px rgba(8, 20, 8, 0.6); }
+.lite .plan--cume .plan__card { background: rgba(251, 250, 247, 0.98); }
+.lite .header.is-scrolled .nav__links, .lite .lang, .lite .menu-btn, .lite .canais a { background-color: rgba(14, 24, 20, 0.5); }
+
+.lite .grain, .lite .pollen, .lite .follow, .lite .glare, .lite .ants { display: none; }
+.lite .world__decor img { filter: none !important; }
+.lite .hero__foot::before { filter: none; }
+.lite .trail__line, .lite .mk-pen svg, .lite .cursor__arrow { filter: none; }
+.lite .head h2, .lite .hero__title { text-shadow: 0 1px 12px rgba(8, 22, 8, 0.3); }
+/* a trilha se redesenha numa camada só dela, sem repintar a montanha junto */
+.lite .trail { will-change: transform; }
+
+/* loops decorativos */
+.lite .mk-pin.is-on::before, .lite .mk-pin.is-on::after, .lite .mk-node.is-on::after { display: none; }
+.lite .mk-pen.is-on svg, .lite .step.is-lit .step__n, .lite .foot__grass, .lite .live::after, .lite .island__base a i { animation: none; }
+.lite .foot__grass--b { display: none; }
+
+/* rolagem nativa do aparelho; os links do menu continuam deslizando */
+html.lite:not(.is-loading) { scroll-behavior: smooth; }
+.lite.ld-on:not(.ld-done) body { overflow: hidden; }
