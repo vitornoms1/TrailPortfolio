@@ -21,3 +21,6 @@
 /* rolagem nativa do aparelho; os links do menu continuam deslizando */
 html.lite:not(.is-loading) { scroll-behavior: smooth; }
 .lite.ld-on:not(.ld-done) body { overflow: hidden; }
+
+/* cada trecho da montanha numa camada pronta: rolar só reposiciona, não redesenha */
+.lite .strip .seg { will-change: transform; }

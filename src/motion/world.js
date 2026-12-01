@@ -174,6 +174,7 @@ export function createWorld({ reduced = false } = {}) {
     tangents(anchors);
     lastKey = '';
     lastL = -100;
+    if (synced) bind();
   }
 
   // Fritsch–Carlson: curva monotônica e suave entre as âncoras (sem quina de velocidade)
@@ -227,6 +228,54 @@ export function createWorld({ reduced = false } = {}) {
     return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
   }
 
+  // ---------- celular: cenário preso à rolagem ----------
+  // No telefone a rolagem acontece fora da thread do JavaScript; mover o cenário quadro a quadro pelo JS
+  // chega sempre atrasado e irregular. Onde há ScrollTimeline, a mesma curva vira quadros-chave e o
+  // próprio navegador move as camadas junto com o texto.
+  const canSync = lite && !reduced && 'ScrollTimeline' in window;
+  let synced = false, anims = [], stripMarks = null;
+  const cameraX = () => (mobile ? Math.min(0, Math.max(vw - stripW, vw / 2 - TRILHA_MEIO * k)) : (vw - stripW) / 2);
+  const shadeAt = (Ypx) => Math.min(1, Math.max(0, (Ypx - vh * 0.35) / (vh * 0.6)));
+  const decorY = (o, Y) => {
+    const h = o.el.naturalHeight ? (o.el.naturalHeight / o.el.naturalWidth) * o.w : o.w * 0.7;
+    const at = o.at ?? o.y + h / 2 - (vh / 2 - baseTop) / k;
+    return baseTop + (o.y - Y) * k - (o.f - 1) * (Y - at) * k;
+  };
+  function bind() {
+    anims.forEach((a) => a.cancel());
+    anims = [];
+    const range = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    const timeline = new ScrollTimeline({ source: document.documentElement });
+    const N = 240;
+    const samples = Array.from({ length: N + 1 }, (_, i) => worldY((range * i) / N));
+    const add = (el, frame) => anims.push(el.animate(samples.map((Y, i) => ({ offset: i / N, ...frame(Y) })), { timeline, fill: 'both' }));
+    const x = cameraX();
+    const rx = (vw - stripW) / 2 + (x - (vw - stripW) / 2) * F_RIDGE;
+    add(strip, (Y) => ({ transform: `translate3d(${x}px, ${baseTop - Y * k}px, 0) scale(${k})` }));
+    add(ridgeImg, (Y) => ({ transform: `translate3d(${rx}px, ${baseTop - Y * k * F_RIDGE}px, 0)` }));
+    add(skyImg, (Y) => ({ transform: `translate3d(0px, ${Math.min(SKY_FOLGA, -Y * k * F_SKY)}px, 0)` }));
+    add(shade, (Y) => ({ opacity: shadeAt(Y * k) }));
+    decor.forEach((o) => add(o.el, (Y) => ({ transform: `translate3d(${x + o.x * k}px, ${decorY(o, Y)}px, 0)` })));
+    placeMarks();
+    synced = true;
+    lastKey = '';
+  }
+  // nós, marcos e caneta passam a morar dentro da faixa, para andar exatamente junto com ela
+  function placeMarks() {
+    if (!stripMarks) {
+      stripMarks = document.createElement('div');
+      stripMarks.className = 'world__marks world__marks--strip';
+      strip.appendChild(stripMarks);
+      stripMarks.append(...nodes.map((n) => n.el), ...pins.map((p) => p.el), pen);
+    }
+    const pin = (el, x, y, after = '') => {
+      Object.assign(el.style, { left: x + 'px', top: y + 'px', margin: '0', visibility: '', transformOrigin: '0 0', transform: `scale(${1 / k}) ${after}` });
+    };
+    nodes.forEach((n) => pin(n.el, n.x, n.y, 'translate(-4.5px, -4.5px)'));
+    pins.forEach((p) => pin(p.el, p.x, p.y));
+    Object.assign(pen.style, { margin: '0', transformOrigin: '0 0' });
+  }
+
   // ---------- carregamento ----------
   function load(o) {
     if (o.loaded) return;
@@ -240,6 +289,11 @@ export function createWorld({ reduced = false } = {}) {
       load(o);
       await o.el.decode().catch(() => {});
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }
+    if (canSync) {
+      await Promise.all(decor.map((o) => o.el.decode().catch(() => {})));
+      bind();
+      render(true);
     }
   }
 
@@ -258,13 +312,13 @@ export function createWorld({ reduced = false } = {}) {
     if (mobile) x = Math.min(0, Math.max(vw - stripW, vw / 2 - TRILHA_MEIO * k));
     const mx = mouse.x, my = mouse.y; // -1..1, só no desktop
 
-    shade.style.opacity = Math.min(1, Math.max(0, (Ypx - vh * 0.35) / (vh * 0.6))).toFixed(3);
+    if (!synced) shade.style.opacity = shadeAt(Ypx).toFixed(3);
 
     // céu e cordilheira só enquanto aparecem acima da colina
     const skyOn = Ypx < vh * 1.4;
     skyL.style.visibility = skyOn ? '' : 'hidden';
     ridgeL.style.visibility = skyOn ? '' : 'hidden';
-    if (skyOn) {
+    if (skyOn && !synced) {
       // a borda de cima do céu nunca desce abaixo do topo da tela (mouse no alto, entrada)
       const skyY = Math.min(SKY_FOLGA, -Ypx * F_SKY + intro.sky - my * 4);
       skyImg.style.transform = `translate3d(${(-mx * 6).toFixed(2)}px, ${skyY.toFixed(2)}px, 0)`;
@@ -272,13 +326,13 @@ export function createWorld({ reduced = false } = {}) {
       ridgeImg.style.transform = `translate3d(${(rx - mx * 10).toFixed(2)}px, ${(baseTop - Ypx * F_RIDGE + intro.ridge - my * 5).toFixed(2)}px, 0)`;
     }
     const sx = x - mx * 18, sy = baseTop - Ypx + intro.strip - my * 6;
-    strip.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0) scale(${k})`;
+    if (!synced) strip.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0) scale(${k})`;
 
     // recorte das faixas fora da tela (economiza composição)
     for (const g of segs) {
       const top = sy + g.top * k, bot = top + SEG_H * k;
       const on = bot > -vh * 0.5 && top < vh * 1.5;
-      if (on !== g.shown) { g.shown = on; g.el.style.visibility = on ? '' : 'hidden'; }
+      if (!lite && on !== g.shown) { g.shown = on; g.el.style.visibility = on ? '' : 'hidden'; }
       if (on) load(g); // quem rola antes da fila terminar não vê buraco
     }
 
@@ -293,12 +347,15 @@ export function createWorld({ reduced = false } = {}) {
     const hp = L > 0 ? (lite ? pointAt(L) : path.getPointAtLength(L)) : null;
     if (hp) {
       const [hx, hy] = toScreen(hp.x, hp.y);
-      pen.style.transform = `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0)`;
+      pen.style.transform = synced
+        ? `translate(${hp.x.toFixed(1)}px, ${hp.y.toFixed(1)}px) scale(${1 / k}) translate(-3px, -21px)`
+        : `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0)`;
       pen.classList.toggle('is-on', L > 4 && L < total - 4);
     } else pen.classList.remove('is-on');
     for (const nd of nodes) {
       const on = L >= nd.l;
       if (on !== nd.on) { nd.on = on; nd.el.classList.toggle('is-on', on); }
+      if (synced) continue;
       const [nx, ny] = toScreen(nd.x, nd.y);
       const seen = ny > -80 && ny < vhMax + 80;
       if (seen !== nd.seen) { nd.seen = seen; nd.el.style.visibility = seen ? '' : 'hidden'; }
@@ -312,6 +369,7 @@ export function createWorld({ reduced = false } = {}) {
         p.el.classList.toggle('is-on', on);
         document.querySelector(`.step[data-step="${p.el.dataset.step}"]`)?.classList.toggle('is-lit', on);
       }
+      if (synced) continue;
       const [px, py] = toScreen(p.x, p.y);
       const seen = py > -80 && py < vhMax + 80;
       if (seen !== p.seen) { p.seen = seen; p.el.style.visibility = seen ? '' : 'hidden'; }
@@ -326,16 +384,17 @@ export function createWorld({ reduced = false } = {}) {
       const at = o.at ?? o.y + h / 2 - (vh / 2 - baseTop) / k;
       const yy = baseTop + (o.y - Y) * k - (o.f - 1) * (Y - at) * k + intro.strip * o.f;
       const xx = x + o.x * k - mx * 18 * o.f;
-      const on = yy < vh + 50 && yy + h * k > -50;
+      const slack = synced ? vh * 0.5 : 50; // sincronizado: o JS só liga e desliga, com folga
+      const on = yy < vhMax + slack && yy + h * k > -slack;
       if (yy < vh * 2 && yy + h * k > -vh) load(o);
       o.el.style.visibility = on ? '' : 'hidden';
-      if (on) o.el.style.transform = `translate3d(${xx.toFixed(1)}px, ${yy.toFixed(1)}px, 0)`;
+      if (on && !synced) o.el.style.transform = `translate3d(${xx.toFixed(1)}px, ${yy.toFixed(1)}px, 0)`;
     }
   }
 
   // ponteiro: o mundo cede alguns pixels ao mouse (desktop), por mola no ticker
   function onPointer(e) {
-    if (mobile) return;
+    if (mobile || lite) return;
     mouse.tx = (e.clientX / vw) * 2 - 1;
     mouse.ty = (e.clientY / vh) * 2 - 1;
   }
