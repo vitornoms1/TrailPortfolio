@@ -3,6 +3,8 @@
 import { gsap } from 'gsap';
 
 const EN = {
+  "Código de Auralis Clima no GitHub": "Auralis Clima code on GitHub",
+  "Código de Caixa Quente Smash no GitHub": "Caixa Quente Smash code on GitHub",
   // janela "Chamar"
   "· demonstração": "· demo",
   "Chamar": "Get in touch",
