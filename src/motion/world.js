@@ -10,6 +10,8 @@ const F_SKY = 0.12;
 const SKY_FOLGA = 12; // px de céu acima da tela, para o mouse e a entrada não abrirem fresta no topo
 const F_RIDGE = 0.38;
 const DESK_Y = 480;
+// meio da faixa por onde a trilha passa (entre o ponto mais à esquerda e o mais à direita)
+const TRILHA_MEIO = (Math.min(...TRILHA.map((p) => p[0])) + Math.max(...TRILHA.map((p) => p[0]))) / 2;
 
 export function createWorld({ reduced = false } = {}) {
   const $ = (s) => document.querySelector(s);
@@ -250,14 +252,10 @@ export function createWorld({ reduced = false } = {}) {
     const Y = worldY(s); // px da faixa
     const Ypx = Y * k;
 
-    // câmera horizontal: no celular segue a trilha (mistura com o centro)
-    const yCenter = Y + (vh / 2 - baseTop) / k;
+    // câmera horizontal: no celular fica parada no meio do vaivém da trilha. Seguir a trilha a cada
+    // quadro fazia o cenário inteiro balançar de um lado para o outro durante a rolagem
     let x = (vw - stripW) / 2;
-    if (mobile) {
-      const tx = trailXAt(yCenter);
-      const target = vw / 2 - (tx * 0.72 + (SRC_W / 2) * 0.28) * k;
-      x = Math.min(0, Math.max(vw - stripW, target));
-    }
+    if (mobile) x = Math.min(0, Math.max(vw - stripW, vw / 2 - TRILHA_MEIO * k));
     const mx = mouse.x, my = mouse.y; // -1..1, só no desktop
 
     shade.style.opacity = Math.min(1, Math.max(0, (Ypx - vh * 0.35) / (vh * 0.6))).toFixed(3);
