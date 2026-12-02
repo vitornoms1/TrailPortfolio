@@ -3,6 +3,10 @@
 import { gsap } from 'gsap';
 
 const EN = {
+  // sobre mim (texto do portfólio principal)
+  "Estudante de Engenharia de Software com experiência prática em desenvolvimento full-stack e aplicações SaaS. Habilidade em construir e manter APIs RESTful usando Java, Spring Boot, React, Node.js e SQL, com experiência em modelagem de dados e design de aplicações escaláveis.": "Software Engineering student with hands-on experience in full-stack development and SaaS applications. Skilled in building and maintaining RESTful APIs using Java, Spring Boot, React, Node.js, and SQL, with experience in data modeling and scalable application design.",
+  "Familiaridade com práticas modernas de desenvolvimento, incluindo fluxos de trabalho baseados em Git, metodologias ágeis (Scrum) e debugging em projetos reais. Forte capacidade de resolução de problemas e habilidade de traduzir requisitos técnicos em soluções confiáveis e focadas no usuário.": "Familiar with modern development practices including Git-based workflows, Agile (Scrum) methodologies, and debugging across real-world projects. Strong problem-solving skills and the ability to translate technical requirements into reliable, user-focused solutions.",
+  "Atualmente Estagiário de Desenvolvimento de Software na GE Vernova, trabalhando em análise de requisitos, implementação de funcionalidades e revisões de código com C# e MudBlazor. Também vencedor do Hackathon Tech+Saúde 2024, onde construí uma solução full-stack com Node.js e MySQL para rastrear itens médicos garantindo conformidade sanitária.": "Currently a Software Development Intern at GE Vernova, working on requirement analysis, feature implementation, and code reviews with C# and MudBlazor. Also a Hackathon Tech+Saúde 2024 winner, where I built a full-stack solution with Node.js and MySQL to track medical items for sanitary compliance.",
   "Código de Auralis Clima no GitHub": "Auralis Clima code on GitHub",
   "Código de Caixa Quente Smash no GitHub": "Caixa Quente Smash code on GitHub",
   // janela "Chamar"
